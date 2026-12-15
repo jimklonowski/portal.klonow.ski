@@ -111,7 +111,7 @@
           label="Planned"
           fill
         />
-        <ul class="grid grid-cols-2 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] sm:gap-2">
+        <ul class="grid grid-cols-2 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] sm:gap-2">
           <li
             v-for="app in planned"
             :key="app.id"
