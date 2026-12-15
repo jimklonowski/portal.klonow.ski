@@ -12,7 +12,7 @@
         ref="filter"
         v-model="query"
         size="lg"
-        class="order-last basis-full sm:order-none sm:flex-1 sm:basis-80"
+        class="order-last basis-full sm:order-0 sm:flex-1 sm:basis-80"
         :ui="{ base: 'h-10' }"
         placeholder="jump to an app…"
         aria-label="Jump to an app"
@@ -95,7 +95,7 @@
                    link: the name above is, and this is its visible affordance. -->
               <span
                 aria-hidden="true"
-                class="col-span-2 flex items-center justify-center min-h-11 bg-accent text-bg text-label font-medium tracking-[0.1em] uppercase transition-colors group-hover:bg-accent-hover @lg:col-span-1 @lg:col-start-2 @lg:block @lg:min-h-0 @lg:bg-transparent @lg:text-accent @lg:text-prose @lg:font-normal @lg:tracking-normal @lg:normal-case @lg:group-hover:bg-transparent @lg:group-hover:text-accent-hover"
+                class="col-span-2 flex items-center justify-center min-h-11 bg-accent text-bg text-label font-medium tracking-widest uppercase transition-colors group-hover:bg-accent-hover @lg:col-span-1 @lg:col-start-2 @lg:block @lg:min-h-0 @lg:bg-transparent @lg:text-accent @lg:text-prose @lg:font-normal @lg:tracking-normal @lg:normal-case @lg:group-hover:bg-transparent @lg:group-hover:text-accent-hover"
               >open →</span>
             </div>
           </li>
