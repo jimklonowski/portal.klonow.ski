@@ -15,9 +15,6 @@ export default defineNuxtConfig({
   // Tailwind, Nuxt UI, then the layer's theme (see the file).
   css: ['~/assets/css/main.css'],
 
-  // Kept equal to wrangler.jsonc compatibility_date.
-  compatibilityDate: '2026-10-01',
-
   devServer: {
     ...(process.env.DEV_HOST ? { host: process.env.DEV_HOST } : {}),
     port: 3000,
@@ -26,10 +23,13 @@ export default defineNuxtConfig({
       : {})
   },
 
+  // Kept equal to wrangler.jsonc compatibility_date.
+  compatibilityDate: '2026-10-01',
+
   vite: {
     server: {
       // Vite rejects requests for hostnames it does not know; let the custom dev host through.
       allowedHosts: process.env.DEV_HOST ? [process.env.DEV_HOST] : []
     }
-  },
+  }
 })

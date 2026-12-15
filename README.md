@@ -18,9 +18,7 @@ layer, [`@klonowski/base`](https://github.com/jimklonowski/base.klonow.ski).
 | `pnpm check` | Lint, typecheck and tests |
 | `pnpm build` | Builds for Cloudflare Workers |
 | `pnpm preview` | Builds, then runs the Worker locally with wrangler |
-| `pnpm run deploy` | Checks, builds and deploys |
-
-`deploy` needs `run`: plain `pnpm deploy` is a pnpm built-in that does something else.
+| `pnpm deploy` | Checks, builds and deploys |
 
 ## Adding an app to the page
 
@@ -52,7 +50,7 @@ delete the line and run `pnpm install` to go back to the released package.
 ## Deploying
 
 ```sh
-pnpm run deploy
+pnpm deploy
 ```
 
 The Worker is `klonow-ski` (`wrangler.jsonc`), with the custom domain `klonow.ski` attached in
