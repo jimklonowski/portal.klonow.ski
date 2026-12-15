@@ -1,0 +1,42 @@
+// The suite's app registry: every app on the domain, live or planned. The page (app/pages/index.vue)
+// is drawn from this list, so adding an app is an entry here plus, for a live one, its logo at
+// public/logos/<id>.svg. A new color is the one thing that needs the base layer: an accent in its
+// themePresets.ts, and a release of it.
+//
+// No imports: AccentId is auto-imported from the layer by Nuxt, and node (tests/) strips the type.
+
+export interface SuiteApp {
+  /** The subdomain, and the logo's file name. */
+  id: string
+  /** A word or two for what it is: the card's label. */
+  label: string
+  /** One sentence, shown on the card. Live apps only. */
+  description?: string
+  status: 'live' | 'planned'
+  /** The accent the app wears; its card wears it too. */
+  accent: AccentId
+}
+
+export const SUITE_APPS: readonly SuiteApp[] = [
+  {
+    id: 'jim',
+    label: 'Health',
+    description: 'Personal health terminal — bloodwork, body composition, training, and protocol tracking.',
+    status: 'live',
+    accent: 'phosphor'
+  },
+  {
+    id: 'weather',
+    label: 'Weather',
+    description: 'Fast, ad-free weather: current conditions, hourly and 10-day forecasts, radar and official alerts.',
+    status: 'live',
+    accent: 'ice'
+  },
+  ...['markets', 'tools', 'nutrition', 'news', 'dns', 'calc', 'ai', 'earth', 'recipes', 'flights', 'science', 'music', 'space', 'collections', 'privacy']
+    .map((id): SuiteApp => ({ id, label: id, status: 'planned', accent: 'phosphor' }))
+]
+
+/** The app's logo, in public/logos. */
+export function suiteLogo(app: Pick<SuiteApp, 'id'>): string {
+  return `/logos/${app.id}.svg`
+}

@@ -1,0 +1,36 @@
+{
+  "name": "portal-klonow-ski",
+  "version": "2026.12.15",
+  "description": "klonow.ski: the suite's front page, one card per app.",
+  "author": "Jim Klonowski <jim@jimklonowski.com>",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0"
+  },
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "pnpm run build && wrangler dev",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "nuxt typecheck",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
+    "deploy": "pnpm run check && pnpm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@klonowski/base": "github:jimklonowski/base.klonow.ski#2026.12.15",
+    "@nuxt/ui": "^4.13.2",
+    "nuxt": "4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.1",
+    "wrangler": "^4.173.1"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
