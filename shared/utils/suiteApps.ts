@@ -32,7 +32,7 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     status: 'live',
     accent: 'ice'
   },
-  ...['markets', 'tools', 'nutrition', 'news', 'dns', 'calc', 'ai', 'earth', 'recipes', 'flights', 'science', 'music', 'space', 'collections', 'privacy']
+  ...['markets', 'tools', 'news', 'ai', 'earth', 'recipes', 'space']
     .map((id): SuiteApp => ({ id, label: id, status: 'planned', accent: 'phosphor' }))
 ]
 
