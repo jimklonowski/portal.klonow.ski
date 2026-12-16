@@ -98,7 +98,7 @@
                   <!-- Sized by the card's own width, so the longest address fits a 320px phone. -->
                   <SuiteWordmark
                     :name="app.id"
-                    class="text-title leading-tight @[18.5rem]:text-stat @[20rem]:text-head @[22rem]:text-figure @lg:text-big"
+                    class="text-title leading-tight @[18.5rem]:text-stat @xs:text-head @[22rem]:text-figure @lg:text-big"
                   />
                 </a>
               </div>
