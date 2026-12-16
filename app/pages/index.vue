@@ -1,18 +1,21 @@
 <template>
   <div class="min-h-dvh flex flex-col">
-    <header class="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 px-3.5 py-2.5 border-b border-line sm:px-5 sm:py-3">
-      <h1 class="mr-auto sm:mr-0">
-        <a
-          href="/"
-          class="num-display text-figure leading-none"
-        >klonow<span class="text-muted">.ski</span></a>
-      </h1>
-      <!-- Under the wordmark on a phone, beside it from `sm` up. -->
+    <!-- The suite's top bar (base layer), without the dots that lead back here. The wordmark is
+         this page's heading; the filter is the bar's field: under the wordmark on a phone, beside
+         it from `md` up. -->
+    <SuiteHeader :switcher="false">
+      <template #brand>
+        <h1>
+          <a href="/">
+            <SuiteWordmark class="text-figure leading-none" />
+          </a>
+        </h1>
+      </template>
       <UInput
         ref="filter"
         v-model="query"
         size="lg"
-        class="order-last basis-full sm:order-0 sm:flex-1 sm:basis-80"
+        class="w-full"
         :ui="{ base: 'h-10' }"
         placeholder="jump to an app…"
         aria-label="Jump to an app"
@@ -36,22 +39,27 @@
           />
         </template>
       </UInput>
-      <SuiteModeToggle />
-    </header>
+    </SuiteHeader>
 
-    <div class="tui-label flex flex-wrap gap-x-6 gap-y-0.5 px-3.5 py-2.5 bg-status border-b border-line sm:px-5">
-      <!-- The reader's date, so client-only: the server's is UTC's. -->
-      <ClientOnly>
-        <time>{{ today() }}</time>
-        <template #fallback>
-          <span aria-hidden="true">··· ····-··-··</span>
-        </template>
-      </ClientOnly>
-      <span>Live <b class="text-accent">{{ counts.live }}</b></span>
-      <span>Planned <b class="text-hi">{{ counts.planned }}</b></span>
+    <!-- UContainer gives every band of the page the header's side margins. -->
+    <div class="tui-label bg-status border-b border-line">
+      <UContainer class="flex flex-wrap gap-x-6 gap-y-0.5 py-2.5">
+        <!-- The reader's date, so client-only: the server's is UTC's. -->
+        <ClientOnly>
+          <time>{{ today() }}</time>
+          <template #fallback>
+            <span aria-hidden="true">··· ····-··-··</span>
+          </template>
+        </ClientOnly>
+        <span>Live <b class="text-accent">{{ counts.live }}</b></span>
+        <span>Planned <b class="text-hi">{{ counts.planned }}</b></span>
+      </UContainer>
     </div>
 
-    <main class="flex-1 flex flex-col gap-6 px-3.5 py-4 sm:px-6 sm:py-5.5">
+    <UContainer
+      as="main"
+      class="flex-1 flex flex-col gap-6 py-4 sm:py-5.5"
+    >
       <section
         v-if="live.length"
         class="flex flex-col gap-2.5"
@@ -85,8 +93,14 @@
                      anywhere opens the app. A plain <a>: it is another origin. -->
                 <a
                   :href="suiteUrl(app.id)"
-                  class="num-display text-figure leading-tight after:absolute after:inset-0 @lg:text-big"
-                >{{ app.id }}<span class="text-muted">.{{ SUITE_DOMAIN }}</span></a>
+                  class="after:absolute after:inset-0"
+                >
+                  <!-- Sized by the card's own width, so the longest address fits a 320px phone. -->
+                  <SuiteWordmark
+                    :name="app.id"
+                    class="text-title leading-tight @[18.5rem]:text-stat @[20rem]:text-head @[22rem]:text-figure @lg:text-big"
+                  />
+                </a>
               </div>
               <p class="col-span-2 @lg:col-span-1 @lg:col-start-2">
                 {{ app.description }}
@@ -137,29 +151,31 @@
           clear
         </button>
       </p>
-    </main>
+    </UContainer>
 
-    <footer class="flex flex-wrap gap-x-6 gap-y-1 px-3.5 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] border-t border-line bg-status text-meta text-faint sm:px-5">
-      <span>{{ SUITE_DOMAIN }}</span>
-      <span>no ads · no tracking</span>
-      <span class="flex gap-x-5 sm:ml-auto">
-        <a
-          v-for="link in LINKS"
-          :key="link.href"
-          :href="link.href"
-          rel="me noopener"
-          class="tap text-muted hover:text-accent transition-colors"
-        >{{ link.label }}</a>
-      </span>
-    </footer>
+    <SuiteFooter>
+      <div class="flex flex-wrap gap-x-6 gap-y-1">
+        <span>{{ SUITE_DOMAIN }}</span>
+        <span>no ads · no tracking</span>
+        <span class="flex gap-x-5 sm:ml-auto">
+          <a
+            v-for="link in LINKS"
+            :key="link.href"
+            :href="link.href"
+            rel="me noopener"
+            class="tap text-muted hover:text-accent transition-colors"
+          >{{ link.label }}</a>
+        </span>
+      </div>
+    </SuiteFooter>
   </div>
 </template>
 
 <script setup lang="ts">
 // The portal's one page: every app in the registry (shared/utils/suiteApps.ts), the live ones as
 // cards and the planned ones as a grid of names. Adding an app there adds it here.
-// suiteUrl, SUITE_DOMAIN and the components that are not in this repo (SuiteModeToggle, TuiHeader)
-// are auto-imported from the base layer.
+// suiteUrl, SUITE_DOMAIN and the components that are not in this repo (SuiteHeader, SuiteFooter,
+// SuiteWordmark, TuiHeader) are auto-imported from the base layer.
 
 const LINKS = [
   { label: 'github', href: 'https://github.com/jimklonowski' },
