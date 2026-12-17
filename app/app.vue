@@ -7,7 +7,7 @@
 
 <script setup lang="ts">
 const title = 'klonow.ski'
-const description = 'Jim Klonowski\'s apps: health, weather, and whatever comes next.'
+const description = 'Jim Klonowski\'s apps: health, weather, markets, and whatever comes next.'
 
 useSeoMeta({
   title,
