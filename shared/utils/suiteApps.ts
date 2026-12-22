@@ -39,7 +39,21 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     status: 'live',
     accent: 'amber'
   },
-  ...['tools', 'news', 'ai', 'space']
+  {
+    id: 'news',
+    label: 'News',
+    description: 'News by story, not by outlet: each event with every newsroom\'s own headline, where those newsrooms sit from left to right, and links to the originals.',
+    status: 'live',
+    accent: 'indigo'
+  },
+  {
+    id: 'family',
+    label: 'Family',
+    description: 'The family tree as a fan chart you can walk, with its documents, a timeline and a map. Family only: it opens with the family PIN.',
+    status: 'live',
+    accent: 'rose'
+  },
+  ...['tools', 'ai', 'space']
     .map((id): SuiteApp => ({ id, label: id, status: 'planned', accent: 'phosphor' }))
 ]
 
