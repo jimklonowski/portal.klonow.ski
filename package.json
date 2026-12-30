@@ -1,6 +1,6 @@
 {
   "name": "portal-klonow-ski",
-  "version": "2026.12.24b",
+  "version": "2026.12.30",
   "description": "klonow.ski: the suite's front page, one card per app.",
   "author": "Jim Klonowski <jim@jimklonowski.com>",
   "private": true,
@@ -29,8 +29,8 @@
   "devDependencies": {
     "eslint": "^10.17.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.4.4",
+    "vue-tsc": "^3.4.5",
     "wrangler": "^4.177.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.31.0"
 }
