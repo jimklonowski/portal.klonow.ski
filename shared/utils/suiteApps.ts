@@ -53,6 +53,13 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     status: 'live',
     accent: 'rose'
   },
+  {
+    id: 'photo',
+    label: 'Photo',
+    description: 'An image editor in the browser: layers, masks, type and real PSD files. PhotoCraft, the open-source editor, hosted here; nothing you open leaves your device.',
+    status: 'live',
+    accent: 'violet'
+  },
   ...['tools', 'ai', 'space']
     .map((id): SuiteApp => ({ id, label: id, status: 'planned', accent: 'phosphor' }))
 ]
