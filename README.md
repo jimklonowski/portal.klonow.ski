@@ -16,6 +16,7 @@ layer, [`@klonowski/base`](https://github.com/jimklonowski/base.klonow.ski).
 | `pnpm install` | Installs dependencies, the base layer included, then runs `nuxt prepare` |
 | `pnpm dev` | Dev server on http://localhost:3000 |
 | `pnpm check` | Lint, typecheck and tests |
+| `pnpm og` | Redraws the link-preview picture, `public/og/home.png` |
 | `pnpm build` | Builds for Cloudflare Workers |
 | `pnpm preview` | Builds, then runs the Worker locally with wrangler |
 | `pnpm deploy` | Checks, builds and deploys |
@@ -24,10 +25,21 @@ layer, [`@klonowski/base`](https://github.com/jimklonowski/base.klonow.ski).
 
 1. Add an entry to `shared/utils/suiteApps.ts`.
 2. For a live app, add its logo as `public/logos/<id>.svg`.
-3. `pnpm check` (a test fails on a live app without a logo), then deploy.
+3. `pnpm og`: the link-preview picture has a key per app.
+4. `pnpm check` (a test fails on a live app without a logo), then deploy.
 
 A card wears its app's accent color. A new accent is the one thing that needs a release of the
 base layer first.
+
+## Link preview
+
+A link to the site shows a card: the title, a line of description and a 1200 by 630 picture.
+`app/app.vue` sets the tags with the layer's `useSuiteCard()`; `scripts/make-og.mjs` draws the
+picture with `@klonowski/base/card` (the suite's frame, the words, and the page's card file with
+a tab and a key per app) and writes `public/og/home.png`, which is committed. Run `pnpm og` after
+changing the script, the words or the app list, and after a release of the base layer that
+changes an accent: the picture is a file and does not follow the theme by itself. `fontkit` and
+`sharp` are dev dependencies for this script only.
 
 ## The base layer
 

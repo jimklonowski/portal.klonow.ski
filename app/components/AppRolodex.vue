@@ -18,6 +18,8 @@
         @pointercancel="onUp"
         @click.capture="onClickCapture"
       >
+        <!-- What a press lands on where the wheel has nothing to press: see .rx-pad. -->
+        <div class="rx-pad" />
         <div class="rx-world">
           <ul class="rx-cards">
             <!-- A card wears its app's accent: data-accent re-points every color token for the
@@ -96,10 +98,11 @@
                       >open →</span>
                     </div>
                     <!-- A full-width button on a narrow card. Not a second link: the name above
-                         is, and this is its visible affordance. -->
+                         is, and this is its visible affordance. It lies over the link's cover, so
+                         it lets a press through to it (as the card's foot below does). -->
                     <span
                       aria-hidden="true"
-                      class="absolute inset-x-4 bottom-4 flex h-9 items-center justify-center bg-accent text-bg text-label font-medium tracking-widest uppercase @md:hidden"
+                      class="pointer-events-none absolute inset-x-4 bottom-4 flex h-9 items-center justify-center bg-accent text-bg text-label font-medium tracking-widest uppercase @md:hidden"
                     >open →</span>
                   </template>
                   <div
@@ -116,7 +119,7 @@
                   </div>
                   <div
                     aria-hidden="true"
-                    class="tui-label absolute inset-x-7.5 bottom-3.5 hidden justify-between text-ghost @md:flex"
+                    class="tui-label pointer-events-none absolute inset-x-7.5 bottom-3.5 hidden justify-between text-ghost @md:flex"
                   >
                     <span>Card {{ pad(c.card + 1) }}</span>
                     <span>{{ SUITE_DOMAIN }} rotary file</span>
@@ -714,17 +717,30 @@ onBeforeUnmount(() => {
 
 /* A drag on the wheel turns it, so the browser must not scroll with it. The wall below is left
    alone: a finger there still scrolls the page. */
+.rx-pad,
 .rx-world,
 .rx-cheek {
   touch-action: none;
 }
 
+/* The wheel's empty space, flat behind it: a drag may start anywhere above the wall. */
+.rx-pad {
+  position: absolute;
+  inset: 0 0 var(--rx-wall);
+}
+
+/* The world and the card list are only places to stand things in, and must not be pressed
+   themselves: they are sheets as large as the stage in the very plane the open card stands in,
+   and a browser that finds two things at one depth gives the press to the sheet, not to the
+   card's link. So neither takes a pointer; what stands in them (a card's face and tab, a knob)
+   does, and the rest falls through to the pad. */
 .rx-world {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
   transform-origin: 50% var(--rx-axis);
   transform: rotateX(calc(-1 * var(--rx-tilt)));
+  pointer-events: none;
 }
 
 .rx-cards {
@@ -787,6 +803,7 @@ onBeforeUnmount(() => {
   height: 0.625rem;
   background: var(--color-bg);
   border: 1px solid var(--color-line-accent);
+  pointer-events: none;
 }
 
 .rx-notch-l {
@@ -889,6 +906,7 @@ onBeforeUnmount(() => {
   background-position: 0 0, 0 calc(var(--rx-pos) * 42px);
   border: 1px solid var(--rx-steel);
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .rx-knob-l {
