@@ -69,7 +69,10 @@
           label="Live"
           fill
         />
-        <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))] gap-2.5">
+        <ul
+          class="grid grid-cols-[repeat(auto-fit,minmax(min(26rem,100%),1fr))] gap-2.5"
+          :style="{ '--fit': FIT }"
+        >
           <!-- Each card wears its app's accent: data-accent re-points every color token for the
                subtree (themes.css), so nothing below names a color of its own. `text-body` is
                restated because an inherited color was already resolved against the page's. -->
@@ -90,15 +93,22 @@
                   <span class="text-accent normal-case tracking-[0.04em]">live</span>
                 </div>
                 <!-- The one link of the card; its ::after covers the whole card, so a tap
-                     anywhere opens the app. A plain <a>: it is another origin. -->
+                     anywhere opens the app. A plain <a>: it is another origin. `data-prefetch`
+                     marks it for the speculation rules below. -->
                 <a
                   :href="suiteUrl(app.id)"
+                  :data-prefetch="app.gated ? undefined : ''"
                   class="after:absolute after:inset-0"
                 >
-                  <!-- Sized by the card's own width, so the longest address fits a 320px phone. -->
+                  <!-- Sized by the card's own width so that the longest address in the registry
+                       fits on one line, down to a 320px phone: the card's width (100cqi) less
+                       what stands beside the name (padding, logo, gap: 5.75rem, and 7.625rem on
+                       a wide card, plus a hair), shared out among that address's characters
+                       (`--fit`, below). Never larger than the size the design gives the name:
+                       `figure` on a narrow card, `big` on a wide one. -->
                   <SuiteWordmark
                     :name="app.id"
-                    class="text-title leading-tight @[18.5rem]:text-stat @xs:text-head @[22rem]:text-figure @lg:text-big"
+                    class="leading-tight text-[length:clamp(0.6875rem,calc((100cqi_-_5.875rem)/var(--fit)),calc(22px*var(--type-scale-display)))] @lg:text-[length:clamp(0.6875rem,calc((100cqi_-_7.75rem)/var(--fit)),calc(32px*var(--type-scale-display)))]"
                   />
                 </a>
               </div>
@@ -182,10 +192,35 @@ const LINKS = [
   { label: 'linkedin', href: 'https://jimmyk.io' }
 ]
 
+// An app's page is fetched when the pointer rests on its card, or a press on it begins, so the
+// click that follows opens it without waiting: every app is a Worker of its own, and a move
+// between them is a whole new page. These are speculation rules, which Chrome and Edge act on and
+// other browsers ignore. `moderate` is that rest of about a fifth of a second; nothing is fetched
+// for a card that was only passed over.
+//
+// `prefetch`, never `prerender`: only the page's own HTML is fetched, and nothing it loads. A
+// prerender would run the page, and for the two editors that is the whole editor downloaded
+// because of a hover. The request carries the visitor's cookies, as the click would, so the page
+// comes back in their theme. Gated apps are left out (the card's link has no `data-prefetch`): a
+// hover is not a reason to ask for a page behind a sign-in.
+useHead({
+  script: [{
+    key: 'suite-prefetch',
+    type: 'speculationrules',
+    innerHTML: JSON.stringify({ prefetch: [{ where: { selector_matches: 'a[data-prefetch]' }, eagerness: 'moderate' }] })
+  }]
+})
+
 const counts = {
   live: SUITE_APPS.filter(a => a.status === 'live').length,
   planned: SUITE_APPS.filter(a => a.status === 'planned').length
 }
+
+// How wide the longest live address is, in ems of the display face: its characters times the
+// face's advance (Departure Mono is monospaced, 7 units of 11, rounded up). A card's name is sized
+// so that this many ems fit beside the logo. Of the whole registry, not of what the filter shows:
+// the names must not change size while someone types.
+const FIT = Math.max(...SUITE_APPS.filter(a => a.status === 'live').map(a => suiteHost(a.id).length)) * 0.64
 
 // The filter: a substring of the host or the label, case ignored.
 const query = ref('')

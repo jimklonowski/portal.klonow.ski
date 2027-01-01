@@ -15,6 +15,8 @@ export interface SuiteApp {
   status: 'live' | 'planned'
   /** The accent the app wears; its card wears it too. */
   accent: AccentId
+  /** Behind a sign-in. The page does not fetch a gated app ahead of the click that opens it. */
+  gated?: boolean
 }
 
 export const SUITE_APPS: readonly SuiteApp[] = [
@@ -51,17 +53,18 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     label: 'Family',
     description: 'The family tree as a fan chart you can walk, with its documents, a timeline and a map. Family only: it opens with the family PIN.',
     status: 'live',
-    accent: 'rose'
+    accent: 'rose',
+    gated: true
   },
   {
-    id: 'photo',
+    id: 'photocraft',
     label: 'Photo',
     description: 'An image editor in the browser: layers, masks, type and real PSD files. PhotoCraft, the open-source editor, hosted here; nothing you open leaves your device.',
     status: 'live',
     accent: 'violet'
   },
   {
-    id: 'vector',
+    id: 'vectorcraft',
     label: 'Vector',
     description: 'A vector illustration app in the browser: pen and shapes, type, and real SVG and PDF files. VectorCraft, the open-source editor, hosted here; nothing you open leaves your device.',
     status: 'live',
