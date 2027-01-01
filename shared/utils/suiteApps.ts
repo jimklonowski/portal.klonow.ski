@@ -60,6 +60,13 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     status: 'live',
     accent: 'violet'
   },
+  {
+    id: 'vector',
+    label: 'Vector',
+    description: 'A vector illustration app in the browser: pen and shapes, type, and real SVG and PDF files. VectorCraft, the open-source editor, hosted here; nothing you open leaves your device.',
+    status: 'live',
+    accent: 'teal'
+  },
   ...['tools', 'ai', 'space']
     .map((id): SuiteApp => ({ id, label: id, status: 'planned', accent: 'phosphor' }))
 ]
