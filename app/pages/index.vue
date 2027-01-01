@@ -108,7 +108,7 @@
                        `figure` on a narrow card, `big` on a wide one. -->
                   <SuiteWordmark
                     :name="app.id"
-                    class="leading-tight text-[length:clamp(0.6875rem,calc((100cqi_-_5.875rem)/var(--fit)),calc(22px*var(--type-scale-display)))] @lg:text-[length:clamp(0.6875rem,calc((100cqi_-_7.75rem)/var(--fit)),calc(32px*var(--type-scale-display)))]"
+                    class="leading-tight text-[clamp(0.6875rem,calc((100cqi-5.875rem)/var(--fit)),calc(22px*var(--type-scale-display)))] @lg:text-[clamp(0.6875rem,calc((100cqi-7.75rem)/var(--fit)),calc(32px*var(--type-scale-display)))]"
                   />
                 </a>
               </div>

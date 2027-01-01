@@ -1,0 +1,7 @@
+<!-- lightcraft.klonow.ski: the histogram over a slider from its favicon (the light in a photo, and the control that moves it), in its lime on its olive-black. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <rect width="24" height="24" fill="#090a07"/>
+  <path d="M3.6 10.8H6V14.4H3.6ZM7.2 7.2H9.6V14.4H7.2ZM10.8 3.6H13.2V14.4H10.8ZM14.4 8.4H16.8V14.4H14.4ZM18 12H20.4V14.4H18Z" fill="#c0e030"/>
+  <path d="M3.6 18.6H20.4" fill="none" stroke="#c0e030" stroke-width="1.2"/>
+  <path d="M13.2 16.8H16.8V20.4H13.2Z" fill="#c0e030"/>
+</svg>

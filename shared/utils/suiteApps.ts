@@ -70,6 +70,13 @@ export const SUITE_APPS: readonly SuiteApp[] = [
     status: 'live',
     accent: 'teal'
   },
+  {
+    id: 'lightcraft',
+    label: 'Light',
+    description: 'A photo library and raw developer in the browser: non-destructive edits, masks, curves and color grading, on real raw files. LightCraft, the open-source app, hosted here; your photos stay in your browser.',
+    status: 'live',
+    accent: 'lime'
+  },
   ...['tools', 'ai', 'space']
     .map((id): SuiteApp => ({ id, label: id, status: 'planned', accent: 'phosphor' }))
 ]
